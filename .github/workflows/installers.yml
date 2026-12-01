@@ -1,4 +1,5 @@
-# The installers of install/, run on Linux, macOS and Windows: each installs
+# The installers of install/, run on Linux (macOS and Windows only when the
+# workflow is started by hand): each installs
 # py-annotate from this source with Python 3.14, checks what it made, runs the
 # tests of the program (not those of the packaging, which are Fedora's) against
 # the program installed, and uninstalls it.
@@ -16,7 +17,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # (macOS only when started by hand; a push tests on Linux only)
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
     env:
       QT_QPA_PLATFORM: offscreen
@@ -61,6 +63,8 @@ jobs:
           test ! -e ~/.local/share/applications/py-annotate.desktop
 
   windows:
+    # (Windows solo a mano, como macOS)
+    if: github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
     env:
       QT_QPA_PLATFORM: offscreen
