@@ -7,10 +7,12 @@ built on Copr. Some versions (0.2.0, 0.3.1 to 0.3.3, and others) were
 made but not released apart: each is told in the section of the next
 release.
 
-## Unreleased
+## 1.1.3 — 2026-12-01
 
 - Releases are published on GitHub only; the Codeberg repository is no longer
-  kept up to date.
+  kept up to date. `tools/release.py` sends the signed source RPM to Copr
+  first and waits for its builds, before the tag and the push, so that a
+  failed build stops the release before anything is published.
 
 - `tools/zenodo.py`: the description of the deposit is now the whole
   README of the tag, in HTML. The draft also gets the contributor (the
@@ -46,8 +48,16 @@ release.
   `SHA256SUMS` in `build/release/` (no longer `dist/`), and the deposit for
   Zenodo in `build/zenodo/` (no longer `dist/zenodo/`), publishes them from
   there and deletes both at the end. `tools/bundle-appimage.py` writes to
-  `build/release/` by default. `dist/` keeps only the copy of the RPM that
-  `packaging/build-rpm.sh` leaves there.
+  `build/release/` by default. `dist/` keeps the copy of the RPM that
+  `packaging/build-rpm.sh` leaves there, and the newest source package
+  and ZIP.
+- The tests on Windows and macOS run only when the workflow is started by
+  hand; a push, a pull request and the weekly run test on Linux only.
+- The test of the signing makes its gpg folders under `/tmp`: in Copr's
+  build root the path of gpg-agent's socket was too long, and no key was
+  made.
+- `tools/bundle-appimage.py`: the smoke test runs the AppImage by its
+  absolute path, so that a relative `--output` is found.
 
 ## 1.1.2 — 2026-11-22
 

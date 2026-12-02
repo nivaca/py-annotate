@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-annotate
-Version:        1.1.2
+Version:        1.1.3
 Release:        1%{?dist}
 Summary:        Add annotations to PDF documents: highlights, notes, text boxes, shapes, stamps
 
@@ -89,6 +89,10 @@ export HOME="$PWD/check-home" PY_ANNOTATE_CONFIG="$PWD/check-home/config" QT_QPA
 %lang(es) %{_mandir}/es/man1/py-annotate.1*
 
 %changelog
+* Tue Dec 01 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 1.1.3-1
+- Version 1.1.3: released on GitHub only, sent to Copr before the tag; each
+  release on Zenodo; the tests run in parallel
+
 * Sun Nov 22 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 1.1.2-1
 - Version 1.1.2: every release signed (each file, SHA256SUMS and the tag), with
   the public key published

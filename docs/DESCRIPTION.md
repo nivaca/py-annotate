@@ -9,7 +9,7 @@ annotations, which any viewer shows and can edit. Nicolas Vaughan made it
 in November 2026, starting from two other PDF programs of his, py-redact
 (redaction) and py-foliation (the page labels of a PDF), and from a
 specification of what a full annotation tool should have. Here I explain
-how it was made, in sixteen stages.
+how it was made, in seventeen stages.
 
 It is free software, under the GNU General Public License, version 3 or
 later. The annotations are read and written by PyMuPDF (GNU AGPL 3), and
@@ -316,10 +316,28 @@ script and its tests came from py-pdftools, where I did this first. The
 tests sign with a key made for them, in a folder of their own, never with
 mine.
 
+17. Zenodo, and GitHub only
+---------------------------
+
+After the signing, the work went into how a release is made. Each release
+is now deposited on Zenodo, with the tree of the tag signed and the README as
+its description, so that it has a DOI and can be cited. The tests run in
+parallel, each file in a process of its own, and the RPM's `%check` runs
+them the same way: the tests went from 51 seconds to 25. What a release
+publishes is made in `build/release/`, and only the RPM, the source package
+and the ZIP stay in `dist/`. The releases are now published on GitHub only:
+the Codeberg repository is no longer kept up to date, and the release script
+lost its steps for Codeberg. The release also sends the RPM to Copr first, and
+waits for its builds, before the tag is made and pushed; a build that fails
+there stops everything before anything is public. In Copr's build root
+the test of the signing failed: it made its gpg folder too deep, and the
+path of gpg-agent's socket was longer than a socket path may be. The test now makes its folders under `/tmp`. The tests on
+Windows and macOS run only when I start them by hand.
+
 Testing
 -------
 
-The program has 129 tests. They run with `uv run python tools/test.py`,
+The program has 130 tests. They run with `uv run python tools/test.py`,
 each test file in a process of its own, all at once. The tests of the annotations
 write one of each kind on a plain page and on a turned one and read them
 back, and also text boxes with formatted text and groups made here or by
@@ -340,8 +358,8 @@ is tested with a key made in the test. A test checks that
 every text of the window has its Spanish translation, and no other. The
 tests are also run with nothing of mine on the PATH, as Copr runs them, and
 the RPM runs them again with Fedora's own Python, PyMuPDF and PySide6. On
-GitHub they run on Linux, macOS and Windows, against the program as each
-installer installs it. The
+GitHub they run on Linux at each push, and on macOS and Windows, against
+the program as each installer installs it, when I start them by hand. The
 pictures were checked by eye, in both languages. A document of 300 pages with
-3,000 annotations was used to time the window. The program has 41 files,
-around 11,800 lines.
+3,000 annotations was used to time the window. The program has 43 files,
+around 14,100 lines.

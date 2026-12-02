@@ -7,10 +7,12 @@ construye también en Copr. Algunas versiones (la 0.2.0, de la 0.3.1 a la
 0.3.3, y otras) se hicieron pero no se publicaron aparte: cada una se
 cuenta en la sección de la siguiente versión publicada.
 
-## Sin publicar
+## 1.1.3 — 2026-12-01
 
 - Las versiones se publican solo en GitHub; el repositorio de Codeberg ya no se
-  mantiene al día.
+  mantiene al día. `tools/release.py` manda primero el RPM fuente firmado a
+  Copr y espera sus construcciones, antes de la etiqueta y del envío, así que
+  una construcción fallida detiene la versión antes de publicar nada.
 
 - `tools/zenodo.py`: la descripción del depósito es ahora el README entero
   de la etiqueta, en HTML. El borrador recibe además el colaborador (el
@@ -47,8 +49,16 @@ cuenta en la sección de la siguiente versión publicada.
   `SHA256SUMS` en `build/release/` (ya no en `dist/`), y el depósito de
   Zenodo en `build/zenodo/` (ya no en `dist/zenodo/`); los publica desde
   allí y al final borra ambas carpetas. `tools/bundle-appimage.py` escribe
-  por omisión en `build/release/`. En `dist/` solo queda la copia del RPM que
-  deja `packaging/build-rpm.sh`.
+  por omisión en `build/release/`. En `dist/` quedan la copia del RPM que
+  deja `packaging/build-rpm.sh` y el último paquete fuente y ZIP.
+- Las pruebas en Windows y macOS solo corren cuando el flujo de trabajo se
+  inicia a mano; un envío, una solicitud de cambios y la corrida semanal
+  prueban solo en Linux.
+- La prueba de la firma hace sus carpetas de gpg en `/tmp`: en el entorno de
+  construcción de Copr, la ruta del socket de gpg-agent era demasiado larga
+  y no se creaba ninguna clave.
+- `tools/bundle-appimage.py`: la prueba de humo corre la AppImage por su ruta
+  absoluta, para que encuentre un `--output` relativo.
 
 ## 1.1.2 — 2026-11-22
 

@@ -1,4 +1,4 @@
-# py-annotate 1.1.2: descripción
+# py-annotate 1.1.3: descripción
 
 ## Análisis
 
@@ -26,7 +26,7 @@ Un grupo se escribe como los escribe el PDF: cada anotación responde a la prime
 
 ## Implementación
 
-Está escrito en Python 3.14 o superior, con PyMuPDF y PySide6 (Qt 6). Son 39 archivos, unas 11 600 líneas. Cada texto de la ventana se busca por su inglés en `locale/es.xml` (567 textos), y cada valor de la configuración, un archivo TOML, se comprueba al leerlo.
+Está escrito en Python 3.14 o superior, con PyMuPDF y PySide6 (Qt 6). Son 43 archivos, unas 14 100 líneas. Cada texto de la ventana se busca por su inglés en `locale/es.xml` (567 textos), y cada valor de la configuración, un archivo TOML, se comprueba al leerlo.
 
 ### Las páginas
 
@@ -50,11 +50,11 @@ Con un documento de 300 páginas y 3000 anotaciones, la primera letra escrita en
 
 ## Validación
 
-Hay 129 pruebas automáticas, que `uv run python tools/test.py` corre a la vez, cada archivo en un proceso propio. Las de las anotaciones escriben una de cada clase en una página normal y en una girada y las vuelven a leer; comprueban que una anotación cambiada conserva su número y las claves de otros programas, que guardar en el documento solo añade a su final, y que se conservan las respuestas, los estados, las etiquetas y las categorías; y pasan todo por JSON y por XFDF y de vuelta. Tres más firman los archivos de una versión con una clave hecha para la prueba, nunca con la del autor, y comprueban que un archivo cambiado, o una clave pública que no es la que firmó, detienen la publicación.
+Hay 130 pruebas automáticas, que `uv run python tools/test.py` corre a la vez, cada archivo en un proceso propio. Las de las anotaciones escriben una de cada clase en una página normal y en una girada y las vuelven a leer; comprueban que una anotación cambiada conserva su número y las claves de otros programas, que guardar en el documento solo añade a su final, y que se conservan las respuestas, los estados, las etiquetas y las categorías; y pasan todo por JSON y por XFDF y de vuelta. Tres más firman los archivos de una versión con una clave hecha para la prueba, nunca con la del autor, y comprueban que un archivo cambiado, o una clave pública que no es la que firmó, detienen la publicación.
 
 La ventana se prueba manejándola como lo haría un usuario, con eventos del ratón sobre las páginas: cada herramienta, mover, redimensionar y cambiar la forma, la goma de borrar, el panel y sus filtros, escribir en la página, deshacer después de guardar, guardar cuando otro programa cambió el archivo, las páginas dibujadas en otro proceso sin las anotaciones que la ventana dibuja, y las copias como PDF/A, con un pdf2iso hecho para la prueba que deja fuera los polígonos, como Ghostscript. Una prueba comprueba que cada texto de la ventana tenga su traducción al español, y ninguna otra.
 
-Las pruebas se corren también sin nada del autor en el PATH, como las corre Copr; así se encontraron dos errores que en su equipo no se veían. El RPM vuelve a correrlas sobre el paquete instalado, con el Python, el PyMuPDF y el PySide6 de Fedora, y la AppImage escribe y lee una anotación con su propio Python antes de terminar de armarse. Las ventanas se revisaron además a ojo, con capturas de pantalla en los dos idiomas. Los tiempos se midieron con un documento de 300 páginas y 3000 anotaciones. En GitHub, un flujo de trabajo corre cada instalador en Linux, macOS y Windows como lo haría un usuario, comprueba lo que dejó, corre las pruebas contra el programa instalado y lo desinstala; sus primeras corridas encontraron tres errores que en el equipo del autor no se veían (un `chmod --` que macOS rechaza, un documento con contraseña que Windows no dejaba reemplazar mientras PyMuPDF lo tenía abierto, y `pdf2iso` sin extensión, que en Windows no se encontraba).
+Las pruebas se corren también sin nada del autor en el PATH, como las corre Copr; así se encontraron dos errores que en su equipo no se veían. El RPM vuelve a correrlas sobre el paquete instalado, con el Python, el PyMuPDF y el PySide6 de Fedora, y la AppImage escribe y lee una anotación con su propio Python antes de terminar de armarse. Las ventanas se revisaron además a ojo, con capturas de pantalla en los dos idiomas. Los tiempos se midieron con un documento de 300 páginas y 3000 anotaciones. En GitHub, cada envío corre las pruebas en Linux; un flujo de trabajo que se inicia a mano corre cada instalador en Linux, macOS y Windows como lo haría un usuario, comprueba lo que dejó, corre las pruebas contra el programa instalado y lo desinstala; sus primeras corridas encontraron tres errores que en el equipo del autor no se veían (un `chmod --` que macOS rechaza, un documento con contraseña que Windows no dejaba reemplazar mientras PyMuPDF lo tenía abierto, y `pdf2iso` sin extensión, que en Windows no se encontraba).
 
 ## Plataforma
 
