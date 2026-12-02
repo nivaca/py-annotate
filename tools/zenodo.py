@@ -512,13 +512,13 @@ def markdown_html(text: str, base: str | None = None) -> str:
 
 
 def repository_links(tag: str) -> list[dict[str, str]]:
-    """The tag on GitHub (the push remotes that go there), as related identifiers of the deposit."""
+    """The tag on GitHub (from the push remotes), as related identifier of the deposit."""
     links = []
     for line in git("remote", "-v").splitlines():
-        # Solo GitHub: Codeberg ya no se mantiene al día
         m = re.search(r"github\.com[:/]+([^/\s]+/[^/\s]+?)(?:\.git)?/?\s+\(push\)$", line)
         if m:
             url = f"https://github.com/{m.group(1)}/tree/{tag}"
+            # (cada dirección una sola vez)
             if all(link["identifier"] != url for link in links):
                 links.append({"identifier": url, "relation": "isSupplementTo", "resource_type": "software",
                               "scheme": "url"})
@@ -526,8 +526,8 @@ def repository_links(tag: str) -> list[dict[str, str]]:
 
 
 def repository() -> tuple[str, str] | None:
-    """The repository's address on GitHub and the path of a tag in it ("blob/{tag}/"); None if it is not
-    on GitHub."""
+    """The repository's address on GitHub and the path of a tag in it ("blob/{tag}/"); None if it is not on
+    GitHub."""
     for line in git("remote", "-v").splitlines():
         m = re.search(r"github\.com[:/]+([^/\s]+/[^/\s]+?)(?:\.git)?/?\s+\(push\)$", line)
         if m:
