@@ -20,11 +20,13 @@
    source, the AppImage and the signed RPM (always now;
    `--no-rpm` leaves it out); signs every file (`FILE.asc`), with
    `SHA256SUMS` and its signature, and checks each signature with only the
-   public key that is published (`tools/sign_release.py`); tags `vVERSION`,
-   a signed tag, and checks it (`git tag -v`); pushes to
-   GitHub (`origin`) and Codeberg (`codeberg`); and attaches the files to the
-   release on both; then it sends the signed source RPM to Copr
-   (project nivaca/py-annotate). `--dry-run` only shows the commands.
+   public key that is published (`tools/sign_release.py`); sends the signed
+   source RPM to Copr (project nivaca/py-annotate) and waits for its builds,
+   before anything is tagged or pushed, so that a failed build stops the
+   release there; then tags `vVERSION`, a signed tag, and checks it
+   (`git tag -v`); pushes to GitHub (`origin`); and attaches the files to the
+   release there. The releases are published on GitHub only.
+   `--dry-run` only shows the commands.
    Everything but the RPM is made in `build/release/`, not in `dist/`, and
    deleted at the end, once published: only the RPM is kept here, in
    `build/rpm/` and its copy in `dist/`.
@@ -72,7 +74,7 @@ needs an API token in `~/.config/copr` (it expires after 180 days).
 Each release makes in `build/zenodo/` what goes to Zenodo: the tree of the
 tag as `py-annotate-VERSION-source.tar.gz`, made with `git archive`, its signature,
 a `SHA256SUMS` of only that file with its signature, and the public key.
-`tools/release.py` makes it after the tag (`tools/zenodo.py collect`),
+`tools/release.py` makes it after the tag and the release on GitHub (`tools/zenodo.py collect`),
 and checks every signature there with only the public key.
 `tools/zenodo.py collect --packages` also puts the files published with the
 release in it, with their signatures.
@@ -81,7 +83,7 @@ At the end of each release, `tools/release.py` sends it to Zenodo and
 publishes it (unless `--no-zenodo`; with `--zenodo-draft` it stays a draft;
 `tools/zenodo.py upload [--publish]` does the same on its own),
 with the metadata of `.zenodo.json`, the version, the date of the tag,
-links to the tag on Codeberg and GitHub, and the whole `README.md` of the tag
+a link to the tag on GitHub, and the whole `README.md` of the tag
 as the description, in HTML (headings become bold paragraphs and images are
 left out, since Zenodo doesn't take them). What Zenodo's deposit API doesn't
 take is then set on the draft through its records API: the languages

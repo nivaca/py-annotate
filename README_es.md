@@ -53,9 +53,8 @@ ensayo que escribe cada vez, y las guarda en `docs/img/`.
 Instalación
 -----------
 
-Cada versión está en las [publicaciones](https://github.com/nivaca/py-annotate/releases),
-en GitHub y en [Codeberg](https://codeberg.org/nivaca/py-annotate/releases),
-con estos archivos:
+Cada versión está en las [publicaciones](https://github.com/nivaca/py-annotate/releases)
+de GitHub, con estos archivos:
 
     py-annotate-VERSIÓN.zip                 el código fuente, con los instaladores
     py-annotate-VERSIÓN-x86_64.AppImage     la AppImage (Linux)

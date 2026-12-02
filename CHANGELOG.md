@@ -2,13 +2,15 @@
 
 All notable changes to py-annotate. The releases, with the source ZIP,
 the AppImage and the signed RPM, are on
-[Codeberg](https://codeberg.org/nivaca/py-annotate/releases) and
 [GitHub](https://github.com/nivaca/py-annotate/releases); the RPM is also
 built on Copr. Some versions (0.2.0, 0.3.1 to 0.3.3, and others) were
 made but not released apart: each is told in the section of the next
 release.
 
 ## Unreleased
+
+- Releases are published on GitHub only; the Codeberg repository is no longer
+  kept up to date.
 
 - `tools/zenodo.py`: the description of the deposit is now the whole
   README of the tag, in HTML. The draft also gets the contributor (the

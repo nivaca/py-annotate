@@ -2,13 +2,15 @@
 
 Los cambios notables de py-annotate. Las versiones publicadas, con el ZIP
 del código fuente, la AppImage y el RPM firmado, están en
-[Codeberg](https://codeberg.org/nivaca/py-annotate/releases) y
 [GitHub](https://github.com/nivaca/py-annotate/releases); el RPM se
 construye también en Copr. Algunas versiones (la 0.2.0, de la 0.3.1 a la
 0.3.3, y otras) se hicieron pero no se publicaron aparte: cada una se
 cuenta en la sección de la siguiente versión publicada.
 
 ## Sin publicar
+
+- Las versiones se publican solo en GitHub; el repositorio de Codeberg ya no se
+  mantiene al día.
 
 - `tools/zenodo.py`: la descripción del depósito es ahora el README entero
   de la etiqueta, en HTML. El borrador recibe además el colaborador (el

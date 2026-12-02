@@ -64,7 +64,7 @@ Es una aplicación de escritorio y no necesita internet. Nada sale del equipo: l
 
 ## Ambiente
 
-Fue desarrollado en Fedora Linux 45 con KDE Plasma, con Python 3.14 y uv, y con git, con repositorios en GitHub (https://github.com/nivaca/py-annotate) y en Codeberg (https://codeberg.org/nivaca/py-annotate). Las versiones se publican en los dos sitios y en Copr (https://copr.fedorainfracloud.org/coprs/nivaca/py-annotate/); un solo script corre las pruebas, hace la rueda, el paquete fuente, el ZIP, la AppImage y el RPM firmado, firma cada archivo (con su firma `.asc` y las sumas `SHA256SUMS`, también firmadas), pone la etiqueta, firmada, publica en los dos sitios y manda el RPM fuente a Copr. Antes de publicar, `tools/sign_release.py` comprueba cada firma con la clave pública que va con la versión, y solo con ella.
+Fue desarrollado en Fedora Linux 45 con KDE Plasma, con Python 3.14 y uv, y con git, con el repositorio en GitHub (https://github.com/nivaca/py-annotate). Las versiones se publican solo allí, y el RPM, también en Copr (https://copr.fedorainfracloud.org/coprs/nivaca/py-annotate/). Un solo script corre las pruebas, hace la rueda, el paquete fuente, el ZIP, la AppImage y el RPM firmado y firma cada archivo (con su firma `.asc` y las sumas `SHA256SUMS`, también firmadas); manda luego el RPM fuente a Copr y espera sus construcciones, y solo si salen bien pone la etiqueta, firmada, y publica la versión en GitHub. Antes de publicar, `tools/sign_release.py` comprueba cada firma con la clave pública que va con la versión, y solo con ella.
 
 El software libre que usa, con la licencia de cada uno, está en `docs/THIRD_PARTY_es.md`; todas esas licencias permiten usarlo en un programa bajo la GPL 3 o posterior.
 

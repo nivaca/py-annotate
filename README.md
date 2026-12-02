@@ -51,9 +51,8 @@ writes each time, and saves them in `docs/img/`.
 Installation
 ------------
 
-Every version is in the [releases](https://github.com/nivaca/py-annotate/releases),
-on GitHub and on [Codeberg](https://codeberg.org/nivaca/py-annotate/releases),
-with these files:
+Every version is in the [releases](https://github.com/nivaca/py-annotate/releases)
+on GitHub, with these files:
 
     py-annotate-VERSION.zip                 the source, with the installers
     py-annotate-VERSION-x86_64.AppImage     the AppImage (Linux)
